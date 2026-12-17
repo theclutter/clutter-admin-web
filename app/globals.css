@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/*
+ * theclutter brand tokens (THECLUTTER.pdf):
+ *   forest #103B28 · green #339406 · lime #90FF5E · mint #DAFBCD · mist #F5FAF6
+ */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --color-forest: #103b28;
+  --color-forest-800: #0b2b1d;
+  --color-forest-700: #164c34;
+  --color-green: #339406;
+  --color-green-700: #2a7a05;
+  --color-lime: #90ff5e;
+  --color-mint: #dafbcd;
+  --color-mist: #f5faf6;
+
+  --color-background: #f5faf6;
+  --color-surface: #ffffff;
+  --color-muted: #eef5ef;
+  --color-border: #dde8df;
+  --color-border-strong: #c3d3c7;
+  --color-ink: #103b28;
+  --color-ink-muted: #4c6355;
+  --color-ink-subtle: #8aa092;
+
+  --color-success: #1f8a3b;
+  --color-success-soft: #dafbcd;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef0d7;
+  --color-danger: #c0362c;
+  --color-danger-soft: #fde4e1;
+  --color-info: #1d5fa8;
+  --color-info-soft: #e1ecfa;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-lime text-forest;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-green;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
